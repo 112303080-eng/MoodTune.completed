@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7eefa">
+  <title>MoodTune ♡｜讓音樂陪伴你的心情</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap');
+:root{--ink:#51465f;--muted:#92869d;--purple:#9476b6;--pink:#e9a9c5;--lav:#f1e9f8;--line:#eee5f2;--white:#fff;--shadow:0 18px 55px rgba(116,83,143,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fcf9fd;color:var(--ink);font-family:'DM Sans','Noto Sans TC',sans-serif;overflow-x:hidden}.background-orb{position:fixed;border-radius:50%;filter:blur(2px);z-index:-1;pointer-events:none}.orb-one{width:340px;height:340px;background:#f8e6ef;opacity:.55;top:120px;left:-190px}.orb-two{width:420px;height:420px;background:#e9e1f6;opacity:.55;right:-230px;top:650px}.topbar{height:76px;max-width:1120px;margin:auto;padding:0 26px;display:flex;align-items:center;justify-content:space-between}.brand{text-decoration:none;color:#685478;font-weight:800;font-size:23px;letter-spacing:-.7px}.brand-icon{display:inline-grid;place-items:center;background:#eee5f7;color:#8d72aa;border-radius:12px;width:34px;height:34px;margin-right:8px}.brand-heart{color:#e6a0be;margin-left:3px}.topbar nav{display:flex;gap:30px}.topbar nav a{color:#82768d;text-decoration:none;font-size:13px}.topbar nav a:hover{color:#b276a0}.container{max-width:1000px;margin:auto;padding:0 24px}.hero{text-align:center;padding:76px 10px 66px;position:relative}.hero-tag,.eyebrow{font-size:10px;letter-spacing:2px;color:#b28db9;font-weight:700}.hero h1{font-size:clamp(28px,5vw,43px);letter-spacing:-1.5px;margin:19px 0 13px;color:#594b68}.hero h1 span{color:#e5a3c1}.hero p{color:#94899d;font-size:14px;line-height:1.9}.hero-button{display:inline-flex;gap:14px;align-items:center;margin-top:22px;padding:13px 23px;background:#9478b2;color:white;border-radius:30px;text-decoration:none;font-size:13px;box-shadow:0 9px 22px #cdbddd}.hero-button:hover,.primary-button:hover{transform:translateY(-2px)}.hero-decoration{position:absolute;right:11%;top:54px;color:#e5b3ce;font-size:44px;transform:rotate(15deg)}.panel{background:rgba(255,255,255,.92);border:1px solid #f0e9f3;border-radius:25px;padding:36px 40px;margin:0 0 28px;box-shadow:var(--shadow)}.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.section-heading h2{font-size:25px;margin:9px 0 7px;letter-spacing:-.5px}.section-heading p{font-size:13px;color:#9b91a2;margin:0}.heading-flower{font-size:43px;color:#e6b2ca;margin-right:10px}.diary-icon{font-size:35px;margin-right:8px}textarea{width:100%;resize:vertical;min-height:125px;border:1px solid #eadfee;border-radius:16px;background:#fdfbfe;padding:17px 18px;font:14px/1.8 'Noto Sans TC',sans-serif;color:var(--ink);outline:none;transition:.2s}textarea:focus{border-color:#c5a9d8;box-shadow:0 0 0 4px #f4eef8}textarea::placeholder{color:#b7adbd}.input-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:12px}#charCount{font-size:11px;color:#b2a8b8}.primary-button{border:0;background:linear-gradient(120deg,#a88bc2,#d59dbb);color:white;border-radius:28px;padding:13px 22px;font:600 13px 'Noto Sans TC',sans-serif;cursor:pointer;box-shadow:0 7px 18px #e9d8ec;transition:.2s}.primary-button span{margin-left:8px}.quick-prompts{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:22px}.quick-prompts>span{font-size:11px;color:#a49aa9}.prompt-chip{border:1px solid #eee4f2;background:#faf6fc;color:#927ba1;border-radius:20px;padding:7px 12px;font-size:11px;cursor:pointer}.prompt-chip:hover{background:#f1e7f7}.result-area{border-top:1px solid var(--line);margin-top:30px;padding-top:28px}.hidden{display:none!important}.result-top{display:flex;gap:18px;align-items:center;background:#faf5fb;border-radius:18px;padding:20px}.mood-emoji{width:58px;height:58px;display:grid;place-items:center;background:#fff;border-radius:18px;font-size:30px;box-shadow:0 5px 15px #eadff0}.result-top h3{margin:5px 0;font-size:22px}.result-top p{margin:0;color:#92869c;font-size:13px;line-height:1.7}.keyword-note{font-size:11px;color:#a195a9;margin:13px 3px 25px}.recommend-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:14px}.recommend-heading h3{margin:6px 0 0;font-size:19px}.song-count{font-size:11px;color:#a69aaa}.song-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.song-card{border:1px solid #f0e9f3;border-radius:14px;padding:13px;display:flex;gap:12px;align-items:center;background:#fff}.album-art{width:48px;height:48px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#f8e5ed,#e8e1f5)}.song-info{min-width:0;flex:1}.song-info strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.song-info span{display:block;font-size:10px;color:#a197a7;margin-top:5px}.song-mood{font-size:9px;color:#a77da7;background:#f8f0f8;padding:5px 7px;border-radius:10px;white-space:nowrap}.diary-panel{margin-top:30px}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0 30px}.stat-card{background:#faf6fc;border:1px solid #f1eaf4;border-radius:16px;padding:17px}.stat-card span,.stat-card small{display:block;font-size:11px;color:#a094a8}.stat-card strong{display:block;font-size:24px;color:#79628d;margin:9px 0 4px}.diary-subheading{display:flex;align-items:center;justify-content:space-between}.diary-subheading h3{font-size:16px}.text-button{border:0;background:transparent;color:#9a80ad;font:12px 'Noto Sans TC',sans-serif;cursor:pointer}.text-button:hover{text-decoration:underline}.text-button.danger{color:#c58a9d}.diary-list{display:grid;gap:10px}.diary-entry{border:1px solid #f0e9f3;border-radius:14px;padding:15px 17px;display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center}.diary-entry .entry-emoji{font-size:24px}.entry-main strong{font-size:12px}.entry-main p{font-size:11px;color:#9d93a3;margin:5px 0 0;line-height:1.6;overflow-wrap:anywhere}.entry-date{font-size:10px;color:#b0a6b4;white-space:nowrap}.empty-state{text-align:center;padding:30px;color:#a99eae;font-size:12px}.empty-state span{font-size:28px}.privacy-note{font-size:10px;color:#b0a6b4;margin-top:20px}.about{text-align:center;padding:48px 10px 55px}.about-symbol{font-size:30px;color:#c39cc8}.about h2{font-size:21px;color:#79678a;margin:12px 0}.about p{font-size:11px;line-height:2;color:#a39aa9}footer{text-align:center;padding:20px;color:#b3a8b8;font-size:10px;letter-spacing:.5px;border-top:1px solid #f0eaf2}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#655473;color:#fff;padding:11px 18px;border-radius:30px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.weekly-panel{margin-top:28px}
+.weekly-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 26px}
+.weekly-stat{background:#faf6fc;border:1px solid #f1eaf4;border-radius:16px;padding:17px}
+.weekly-stat span,.weekly-stat small{display:block;font-size:11px;color:#a094a8}
+.weekly-stat strong{display:block;font-size:23px;color:#79628d;margin:8px 0 4px}
+.report-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+.report-card{border:1px solid #f0e9f3;border-radius:17px;padding:20px;background:#fff}
+.report-card h3{font-size:15px;margin:0 0 6px}
+.report-card>p{font-size:11px;color:#a49aaa;margin:0 0 18px}
+.week-bars{height:180px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;border-bottom:1px solid #eee5f2;padding:10px 2px 0}
+.week-day{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;min-width:0}
+.week-bar-track{height:125px;width:100%;max-width:30px;display:flex;align-items:end;background:#faf6fc;border-radius:9px 9px 4px 4px;overflow:hidden}
+.week-bar{width:100%;min-height:0;background:linear-gradient(180deg,#d6b8e5,#a88bc2);border-radius:9px 9px 4px 4px;transition:height .25s}
+.week-day strong{font-size:10px;color:#8e7b9b;font-weight:600}
+.week-day small{font-size:9px;color:#b0a6b4}
+.mood-breakdown{display:grid;gap:12px}
+.mood-break-row{display:grid;grid-template-columns:55px 1fr 30px;gap:8px;align-items:center;font-size:11px;color:#8f8298}
+.mood-break-track{height:9px;background:#f5eff7;border-radius:10px;overflow:hidden}
+.mood-break-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#d9b8e8,#e8b2c9)}
+.report-insight{margin-top:16px;padding:14px 16px;border-radius:14px;background:#faf5fb;color:#8e7a9d;font-size:12px;line-height:1.8}
+.report-empty{padding:20px;text-align:center;color:#aa9eaf;font-size:12px;background:#fcf9fd;border-radius:13px}
+.report-empty span{font-size:24px;display:block;margin-bottom:7px}
+
+.diary-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.song-actions{display:flex;align-items:center;gap:7px;margin-left:auto}
+.song-action{border:1px solid #eee5f1;background:#fff;color:#967da5;border-radius:18px;padding:6px 9px;font-size:10px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.song-action:hover,.song-action.is-favorite{background:#fbf0f6;color:#d17ca5;border-color:#f1dce8}
+.song-card{min-width:0}
+.favorite-summary{display:flex;align-items:baseline;gap:8px;margin:-5px 0 18px;color:#a094a8;font-size:12px}
+.favorite-summary strong{font-size:25px;color:#8b70a2}
+.favorite-link{color:#9a80ad;text-decoration:none;font-size:10px}
+.favorite-link:hover{text-decoration:underline}
+@media(max-width:700px){.diary-actions{gap:8px}.song-actions{gap:5px}.song-action{padding:6px 7px;font-size:9px}}
+@media(max-width:700px){.weekly-summary{gap:7px}.weekly-stat{padding:12px 9px}.weekly-stat span,.weekly-stat small{font-size:9px}.weekly-stat strong{font-size:19px}.report-grid{grid-template-columns:1fr}.week-bars{gap:6px}}
+
+@media(max-width:700px){.topbar{height:65px;padding:0 18px}.topbar nav{gap:13px}.topbar nav a{font-size:10px}.brand{font-size:19px}.brand-icon{width:30px;height:30px}.container{padding:0 14px}.hero{padding:55px 5px 50px}.hero-decoration{right:3%;top:28px;font-size:30px}.hero p{font-size:12px}.panel{padding:25px 19px;border-radius:20px}.section-heading h2{font-size:22px}.section-heading p{font-size:11px;line-height:1.7}.heading-flower{font-size:32px}.song-grid{grid-template-columns:1fr}.stats-grid{gap:7px}.stat-card{padding:12px 9px}.stat-card span,.stat-card small{font-size:9px}.stat-card strong{font-size:19px}.diary-entry{grid-template-columns:32px 1fr}.entry-date{grid-column:2}.quick-prompts>span{width:100%}.primary-button{padding:12px 15px;font-size:12px}}
+
+</style>
+</head>
+<body>
+  <div class="background-orb orb-one"></div>
+  <div class="background-orb orb-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">♫</span> MoodTune<span class="brand-heart">♡</span></a>
+    <nav>
+      <a href="#analyzer">心情分析</a>
+      <a href="#diary">Mood Diary</a>
+      <a href="#weekly">每週分析</a>
+      <a href="#favorites">我的收藏</a>
+      <a href="#about">關於 MoodTune</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-tag">A LITTLE MUSIC, A LITTLE COMFORT</div>
+      <h1>讓音樂，陪你整理今天的心情 <span>♡</span></h1>
+      <p>不管今天過得如何，都值得有一首歌，好好陪伴現在的你。</p>
+      <a class="hero-button" href="#analyzer">開始探索心情 <span>↓</span></a>
+      <div class="hero-decoration">♪</div>
+    </section>
+
+    <section class="panel analyzer-panel" id="analyzer">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">01 / CHECK IN WITH YOURSELF</span>
+          <h2>今天的心情如何？</h2>
+          <p>寫下你現在的感受，讓 MoodTune 為你尋找適合的音樂。</p>
+        </div>
+        <div class="heading-flower">✿</div>
+      </div>
+      <label class="sr-only" for="feelingInput">輸入你的心情</label>
+      <textarea id="feelingInput" rows="4" maxlength="500"
+        placeholder="例如：今天終於完成報告了，覺得很開心，但也有一點累……"></textarea>
+      <div class="input-bottom">
+        <span id="charCount">0 / 500</span>
+        <button id="analyzeBtn" class="primary-button">分析我的心情 <span>✦</span></button>
+      </div>
+      <div class="quick-prompts">
+        <span>不知道寫什麼？試試看：</span>
+        <button class="prompt-chip" data-prompt="今天事情好多，覺得很焦慮，也有點喘不過氣。">有點焦慮</button>
+        <button class="prompt-chip" data-prompt="今天過得很棒，完成了想做的事，心情很好！">今天很開心</button>
+        <button class="prompt-chip" data-prompt="最近覺得有點孤單和難過，只想安靜一下。">有點難過</button>
+      </div>
+      <div id="resultArea" class="result-area hidden" aria-live="polite">
+        <div class="result-top">
+          <div class="mood-emoji" id="moodEmoji">🌷</div>
+          <div>
+            <span class="eyebrow">YOUR MOOD TODAY</span>
+            <h3 id="moodTitle">今天的心情</h3>
+            <p id="moodMessage"></p>
+          </div>
+        </div>
+        <div class="keyword-note" id="keywordNote"></div>
+        <div class="recommend-heading">
+          <div><span class="eyebrow">MADE FOR YOUR MOMENT</span><h3>為你挑選的歌曲</h3></div>
+          <span class="song-count" id="songCount"></span>
+        </div>
+        <div id="songList" class="song-grid"></div>
+        <button id="saveAgainBtn" class="text-button hidden">重新分析</button>
+      </div>
+    </section>
+
+    <section class="panel diary-panel" id="diary">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">02 / YOUR LITTLE MOMENT BOOK</span>
+          <h2>My Mood Diary</h2>
+          <p>每一次記錄，都是更了解自己的一小步。</p>
+        </div>
+        <div class="diary-icon">📖</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>記錄次數</span><strong id="totalRecords">0</strong><small>次心情紀錄</small></div>
+        <div class="stat-card"><span>最常出現的心情</span><strong id="topMood">—</strong><small>目前的心情主旋律</small></div>
+        <div class="stat-card"><span>最近一次記錄</span><strong id="lastMood">—</strong><small id="lastDate">還沒有紀錄</small></div>
+      </div>
+      <div class="diary-subheading">
+        <h3>最近的心情足跡</h3>
+        <div class="diary-actions"><button id="exportDiaryBtn" class="text-button">匯出日記 CSV</button><button id="clearDiaryBtn" class="text-button danger">清除所有紀錄</button></div>
+      </div>
+      <div id="diaryList" class="diary-list">
+        <div class="empty-state"><span>🌱</span><p>還沒有心情紀錄，寫下第一篇日記吧！</p></div>
+      </div>
+      <p class="privacy-note">🔒 心情紀錄只儲存在目前瀏覽器中，不會上傳到伺服器。</p>
+    </section>
+
+
+    <section class="panel weekly-panel" id="weekly">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">03 / YOUR WEEK IN FEELINGS</span>
+          <h2>Weekly Mood Report</h2>
+          <p>回顧最近七天，看看自己的心情留下了什麼足跡。</p>
+        </div>
+        <div class="heading-flower">♡</div>
+      </div>
+      <div class="weekly-summary">
+        <div class="weekly-stat"><span>近七天紀錄</span><strong id="weekTotal">0</strong><small>筆心情紀錄</small></div>
+        <div class="weekly-stat"><span>最常出現的心情</span><strong id="weekTopMood">—</strong><small>這週的主要情緒</small></div>
+        <div class="weekly-stat"><span>有記錄的天數</span><strong id="weekDays">0 / 7</strong><small>為自己留下時間</small></div>
+      </div>
+      <div class="report-grid">
+        <div class="report-card">
+          <h3>每日心情紀錄</h3>
+          <p>依照最近七天的實際日記數量統計</p>
+          <div id="weeklyBars" class="week-bars" aria-label="最近七天每日紀錄長條圖"></div>
+        </div>
+        <div class="report-card">
+          <h3>心情分布</h3>
+          <p>看看這週不同心情出現的比例</p>
+          <div id="weeklyBreakdown" class="mood-breakdown"></div>
+        </div>
+      </div>
+      <div id="weeklyInsight" class="report-insight">每一次記錄都值得被看見。開始寫下心情後，這裡就會慢慢形成你的每週回顧 ♡</div>
+      <p class="privacy-note">統計範圍為今天及往前六天，資料取自目前瀏覽器儲存的 Mood Diary。</p>
+    </section>
+
+
+    <section class="panel favorites-panel" id="favorites">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">04 / SONGS YOU LOVE</span>
+          <h2>My Favorite Songs</h2>
+          <p>把喜歡的歌曲收藏起來，下次想聽時可以快速找到。</p>
+        </div>
+        <div class="diary-icon">💗</div>
+      </div>
+      <div class="favorite-summary"><span>目前收藏</span><strong id="favoriteCount">0</strong><span>首歌曲</span></div>
+      <div id="favoriteList" class="song-grid">
+        <div class="empty-state"><span>💗</span><p>還沒有收藏歌曲，分析心情後點選歌曲旁的愛心即可收藏。</p></div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-symbol">♫</div>
+      <h2>Music understands what words cannot.</h2>
+      <p>MoodTune 透過文字關鍵字辨識心情，從內建歌曲清單推薦音樂，並提供歌曲收藏、YouTube 搜尋、心情日記、每週統計與日記匯出功能。<br>心情分析為簡易關鍵字比對，並非心理診斷工具；日記與收藏只儲存在目前瀏覽器中。</p>
+    </section>
+  </main>
+
+  <footer>Made with ♡ for your every mood · MoodTune</footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script>
+// MoodTune：純前端關鍵字情緒分析，不需要 API 或伺服器
+const SONGS = [
+  {title:"告白氣球",artist:"周杰倫",moods:["happy","relaxed"],emoji:"🎈"},
+  {title:"稻香",artist:"周杰倫",moods:["happy","relaxed"],emoji:"🌾"},
+  {title:"晴天",artist:"周杰倫",moods:["sad","nostalgic"],emoji:"☀️"},
+  {title:"七里香",artist:"周杰倫",moods:["happy","nostalgic"],emoji:"🌸"},
+  {title:"蒲公英的約定",artist:"周杰倫",moods:["sad","nostalgic"],emoji:"🌼"},
+  {title:"小幸運",artist:"田馥甄",moods:["happy","sad"],emoji:"🍀"},
+  {title:"你就不要想起我",artist:"田馥甄",moods:["sad"],emoji:"🌧️"},
+  {title:"日常",artist:"田馥甄",moods:["relaxed","sad"],emoji:"☁️"},
+  {title:"刻在我心底的名字",artist:"盧廣仲",moods:["sad","nostalgic"],emoji:"💌"},
+  {title:"魚仔",artist:"盧廣仲",moods:["relaxed","sad"],emoji:"🐟"},
+  {title:"幾分之幾",artist:"盧廣仲",moods:["happy","relaxed"],emoji:"🌱"},
+  {title:"想見你想見你想見你",artist:"八三夭",moods:["happy","nostalgic"],emoji:"💫"},
+  {title:"帶我去找夜生活",artist:"告五人",moods:["sad","relaxed"],emoji:"🌙"},
+  {title:"愛人錯過",artist:"告五人",moods:["happy","sad"],emoji:"💗"},
+  {title:"唯一",artist:"告五人",moods:["sad","relaxed"],emoji:"🤍"},
+  {title:"披星戴月的想你",artist:"告五人",moods:["nostalgic","sad"],emoji:"✨"},
+  {title:"如果可以",artist:"韋禮安",moods:["sad","nostalgic"],emoji:"🌌"},
+  {title:"慢冷",artist:"梁靜茹",moods:["sad"],emoji:"🫧"},
+  {title:"勇氣",artist:"梁靜茹",moods:["happy","calm"],emoji:"🌷"},
+  {title:"暖暖",artist:"梁靜茹",moods:["happy","relaxed"],emoji:"☕"},
+  {title:"小手拉大手",artist:"梁靜茹",moods:["happy"],emoji:"🌈"},
+  {title:"想自由",artist:"林宥嘉",moods:["anxious","sad"],emoji:"🕊️"},
+  {title:"成全",artist:"林宥嘉",moods:["sad"],emoji:"🍂"},
+  {title:"浪費",artist:"林宥嘉",moods:["sad","nostalgic"],emoji:"🌧️"},
+  {title:"兜圈",artist:"林宥嘉",moods:["anxious","nostalgic"],emoji:"🌀"},
+  {title:"年少有為",artist:"李榮浩",moods:["sad","nostalgic"],emoji:"📷"},
+  {title:"模特",artist:"李榮浩",moods:["sad"],emoji:"🎭"},
+  {title:"不將就",artist:"李榮浩",moods:["calm","sad"],emoji:"🌙"},
+  {title:"慢慢喜歡你",artist:"莫文蔚",moods:["happy","relaxed"],emoji:"☕"},
+  {title:"陰天",artist:"莫文蔚",moods:["sad","calm"],emoji:"☁️"},
+  {title:"忽然之間",artist:"莫文蔚",moods:["sad"],emoji:"🌫️"},
+  {title:"旅行的意義",artist:"陳綺貞",moods:["relaxed","nostalgic"],emoji:"🧳"},
+  {title:"魚",artist:"陳綺貞",moods:["calm","relaxed"],emoji:"🐠"},
+  {title:"小步舞曲",artist:"陳綺貞",moods:["relaxed","happy"],emoji:"🎼"},
+  {title:"至少還有你",artist:"林憶蓮",moods:["sad","calm"],emoji:"🤍"},
+  {title:"失落沙洲",artist:"徐佳瑩",moods:["sad","nostalgic"],emoji:"🏝️"},
+  {title:"身騎白馬",artist:"徐佳瑩",moods:["happy","nostalgic"],emoji:"🐎"},
+  {title:"尋人啟事",artist:"徐佳瑩",moods:["sad"],emoji:"📮"},
+  {title:"大風吹",artist:"草東沒有派對",moods:["angry","anxious"],emoji:"🌪️"},
+  {title:"山海",artist:"草東沒有派對",moods:["angry","sad"],emoji:"⛰️"},
+  {title:"但",artist:"草東沒有派對",moods:["sad","angry"],emoji:"🖤"},
+  {title:"愛情你比我想的閣較偉大",artist:"茄子蛋",moods:["happy","nostalgic"],emoji:"🎞️"},
+  {title:"浪子回頭",artist:"茄子蛋",moods:["nostalgic","happy"],emoji:"🚲"},
+  {title:"浪流連",artist:"茄子蛋",moods:["sad","nostalgic"],emoji:"🌊"},
+  {title:"刻在我心底的名字",artist:"陳昊森",moods:["sad","nostalgic"],emoji:"💌"},
+  {title:"想見你",artist:"孫盛希",moods:["nostalgic","sad"],emoji:"⏳"},
+  {title:"Someday or One Day",artist:"孫盛希",moods:["nostalgic","relaxed"],emoji:"⌛"},
+  {title:"Love Yourself",artist:"Justin Bieber",moods:["calm","sad"],emoji:"💜"},
+  {title:"Peaches",artist:"Justin Bieber",moods:["happy"],emoji:"🍑"},
+  {title:"Levitating",artist:"Dua Lipa",moods:["happy"],emoji:"🪩"},
+  {title:"Don't Start Now",artist:"Dua Lipa",moods:["happy","angry"],emoji:"✨"},
+  {title:"Flowers",artist:"Miley Cyrus",moods:["happy","calm"],emoji:"🌻"},
+  {title:"Anti-Hero",artist:"Taylor Swift",moods:["anxious","sad"],emoji:"🪞"},
+  {title:"cardigan",artist:"Taylor Swift",moods:["sad","nostalgic"],emoji:"🧶"},
+  {title:"Cruel Summer",artist:"Taylor Swift",moods:["happy","anxious"],emoji:"🍹"},
+  {title:"Shake It Off",artist:"Taylor Swift",moods:["happy","angry"],emoji:"🎉"},
+  {title:"Style",artist:"Taylor Swift",moods:["happy","nostalgic"],emoji:"🕶️"},
+  {title:"Fix You",artist:"Coldplay",moods:["sad","calm"],emoji:"🕯️"},
+  {title:"Yellow",artist:"Coldplay",moods:["happy","relaxed"],emoji:"💛"},
+  {title:"The Scientist",artist:"Coldplay",moods:["sad","nostalgic"],emoji:"🔭"},
+  {title:"A Sky Full of Stars",artist:"Coldplay",moods:["happy"],emoji:"🌟"},
+  {title:"Viva La Vida",artist:"Coldplay",moods:["happy","nostalgic"],emoji:"👑"},
+  {title:"Someone Like You",artist:"Adele",moods:["sad"],emoji:"🌧️"},
+  {title:"Easy On Me",artist:"Adele",moods:["sad","calm"],emoji:"🫶"},
+  {title:"Rolling in the Deep",artist:"Adele",moods:["angry","happy"],emoji:"🔥"},
+  {title:"Perfect",artist:"Ed Sheeran",moods:["happy","relaxed"],emoji:"💍"},
+  {title:"Photograph",artist:"Ed Sheeran",moods:["nostalgic","sad"],emoji:"📸"},
+  {title:"Shape of You",artist:"Ed Sheeran",moods:["happy"],emoji:"💃"},
+  {title:"Bad Habits",artist:"Ed Sheeran",moods:["anxious","happy"],emoji:"🌃"},
+  {title:"Stay",artist:"The Kid LAROI & Justin Bieber",moods:["anxious","happy"],emoji:"⚡"},
+  {title:"Sunflower",artist:"Post Malone & Swae Lee",moods:["happy","relaxed"],emoji:"🌻"},
+  {title:"Circles",artist:"Post Malone",moods:["sad","relaxed"],emoji:"⭕"},
+  {title:"Good 4 U",artist:"Olivia Rodrigo",moods:["angry","happy"],emoji:"💥"},
+  {title:"drivers license",artist:"Olivia Rodrigo",moods:["sad"],emoji:"🚗"},
+  {title:"deja vu",artist:"Olivia Rodrigo",moods:["nostalgic","sad"],emoji:"🎡"},
+  {title:"Happier",artist:"Marshmello & Bastille",moods:["sad","calm"],emoji:"🫧"},
+  {title:"Lovely",artist:"Billie Eilish & Khalid",moods:["sad","anxious"],emoji:"🦋"},
+  {title:"Ocean Eyes",artist:"Billie Eilish",moods:["relaxed","sad"],emoji:"🌊"},
+  {title:"bad guy",artist:"Billie Eilish",moods:["angry","happy"],emoji:"🕶️"},
+  {title:"Everything I Wanted",artist:"Billie Eilish",moods:["anxious","sad"],emoji:"☁️"},
+  {title:"Unstoppable",artist:"Sia",moods:["happy","angry"],emoji:"💪"},
+  {title:"Chandelier",artist:"Sia",moods:["anxious","angry"],emoji:"💎"},
+  {title:"Count on Me",artist:"Bruno Mars",moods:["happy","calm"],emoji:"🤝"},
+  {title:"Just the Way You Are",artist:"Bruno Mars",moods:["happy"],emoji:"🌹"},
+  {title:"Talking to the Moon",artist:"Bruno Mars",moods:["sad","nostalgic"],emoji:"🌙"},
+  {title:"When I Was Your Man",artist:"Bruno Mars",moods:["sad"],emoji:"🥀"},
+  {title:"Treasure",artist:"Bruno Mars",moods:["happy"],emoji:"💎"},
+  {title:"Golden Hour",artist:"JVKE",moods:["happy","relaxed"],emoji:"🌅"},
+  {title:"This Is What Falling in Love Feels Like",artist:"JVKE",moods:["happy"],emoji:"💞"},
+  {title:"Until I Found You",artist:"Stephen Sanchez",moods:["happy","nostalgic"],emoji:"🎙️"},
+  {title:"Here With Me",artist:"d4vd",moods:["sad","relaxed"],emoji:"🌙"},
+  {title:"Romantic Homicide",artist:"d4vd",moods:["sad","angry"],emoji:"🖤"},
+  {title:"Line Without a Hook",artist:"Ricky Montgomery",moods:["sad","nostalgic"],emoji:"🧵"},
+  {title:"Mr. Brightside",artist:"The Killers",moods:["angry","happy"],emoji:"🎸"},
+  {title:"Viva La Vida",artist:"Coldplay",moods:["happy","nostalgic"],emoji:"👑"},
+  {title:"Riptide",artist:"Vance Joy",moods:["happy","relaxed"],emoji:"🏄"},
+  {title:"七月上",artist:"Jam",moods:["relaxed","nostalgic"],emoji:"🌙"},
+  {title:"起風了",artist:"買辣椒也用券",moods:["nostalgic","sad"],emoji:"🍃"},
+  {title:"我好想你",artist:"蘇打綠",moods:["sad","nostalgic"],emoji:"💭"},
+  {title:"小情歌",artist:"蘇打綠",moods:["happy","nostalgic"],emoji:"🎵"},
+  {title:"無與倫比的美麗",artist:"蘇打綠",moods:["happy","calm"],emoji:"🌈"},
+  {title:"你被寫在我的歌裡",artist:"蘇打綠",moods:["happy","relaxed"],emoji:"🎶"},
+  {title:"我是一隻魚",artist:"任賢齊",moods:["sad","relaxed"],emoji:"🐟"},
+  {title:"天涯",artist:"任賢齊",moods:["nostalgic","happy"],emoji:"🌏"},
+  {title:"心太軟",artist:"任賢齊",moods:["sad","nostalgic"],emoji:"💔"},
+  {title:"後來",artist:"劉若英",moods:["sad","nostalgic"],emoji:"📖"},
+  {title:"成全",artist:"劉若英",moods:["sad"],emoji:"🌧️"},
+  {title:"很愛很愛你",artist:"劉若英",moods:["happy","sad"],emoji:"💗"},
+  {title:"紅豆",artist:"王菲",moods:["sad","nostalgic"],emoji:"🫘"},
+  {title:"夢中人",artist:"王菲",moods:["relaxed","nostalgic"],emoji:"🌙"},
+  {title:"我願意",artist:"王菲",moods:["happy","sad"],emoji:"🤍"},
+  {title:"匆匆那年",artist:"王菲",moods:["nostalgic","sad"],emoji:"⏰"},
+  {title:"愛你",artist:"王心凌",moods:["happy"],emoji:"💕"},
+  {title:"第一次愛的人",artist:"王心凌",moods:["sad","nostalgic"],emoji:"🌷"},
+  {title:"Honey",artist:"王心凌",moods:["happy"],emoji:"🍯"},
+  {title:"當你",artist:"王心凌",moods:["happy","relaxed"],emoji:"🌼"},
+  {title:"不得不愛",artist:"潘瑋柏 & 弦子",moods:["happy"],emoji:"🎧"},
+  {title:"快樂崇拜",artist:"潘瑋柏 & 張韶涵",moods:["happy"],emoji:"🎊"},
+  {title:"隱形的翅膀",artist:"張韶涵",moods:["happy","calm"],emoji:"🪽"},
+  {title:"淋雨一直走",artist:"張韶涵",moods:["angry","happy"],emoji:"☔"},
+  {title:"泡沫",artist:"鄧紫棋",moods:["sad"],emoji:"🫧"},
+  {title:"光年之外",artist:"鄧紫棋",moods:["happy","nostalgic"],emoji:"🚀"},
+  {title:"倒數",artist:"鄧紫棋",moods:["anxious","happy"],emoji:"⏳"},
+  {title:"句號",artist:"鄧紫棋",moods:["sad","calm"],emoji:"。"},
+  {title:"你曾是少年",artist:"S.H.E",moods:["nostalgic","happy"],emoji:"🎒"},
+  {title:"五月天",artist:"孫燕姿",moods:["relaxed","happy"],emoji:"🌤️"},
+  {title:"遇見",artist:"孫燕姿",moods:["nostalgic","sad"],emoji:"🚉"},
+  {title:"開始懂了",artist:"孫燕姿",moods:["sad","calm"],emoji:"🌱"},
+  {title:"逆光",artist:"孫燕姿",moods:["happy","angry"],emoji:"🌅"},
+  {title:"天黑黑",artist:"孫燕姿",moods:["sad","nostalgic"],emoji:"🌧️"},
+  {title:"我不難過",artist:"孫燕姿",moods:["sad"],emoji:"🩵"},
+  {title:"煎熬",artist:"李佳薇",moods:["anxious","sad"],emoji:"🔥"},
+  {title:"大火",artist:"丁噹",moods:["angry","happy"],emoji:"🔥"},
+  {title:"我愛他",artist:"丁噹",moods:["sad","nostalgic"],emoji:"💔"},
+  {title:"猜不透",artist:"丁噹",moods:["anxious","sad"],emoji:"❔"},
+  {title:"洋蔥",artist:"楊宗緯",moods:["sad"],emoji:"🧅"},
+  {title:"一次就好",artist:"楊宗緯",moods:["nostalgic","sad"],emoji:"🎞️"},
+  {title:"那些年",artist:"胡夏",moods:["nostalgic","sad"],emoji:"🏫"},
+  {title:"知足",artist:"五月天",moods:["calm","nostalgic"],emoji:"🌿"},
+  {title:"倔強",artist:"五月天",moods:["angry","happy"],emoji:"✊"},
+  {title:"突然好想你",artist:"五月天",moods:["sad","nostalgic"],emoji:"💭"},
+  {title:"溫柔",artist:"五月天",moods:["sad","calm"],emoji:"🫶"},
+  {title:"戀愛ing",artist:"五月天",moods:["happy"],emoji:"💘"},
+  {title:"派對動物",artist:"五月天",moods:["happy"],emoji:"🎉"},
+  {title:"如果我們不曾相遇",artist:"五月天",moods:["nostalgic","sad"],emoji:"🌌"},
+  {title:"天使",artist:"五月天",moods:["calm","happy"],emoji:"😇"},
+  {title:"我不願讓你一個人",artist:"五月天",moods:["sad","calm"],emoji:"🤍"},
+  {title:"離開地球表面",artist:"五月天",moods:["angry","happy"],emoji:"🚀"},
+  {title:"愛情的模樣",artist:"五月天",moods:["happy","nostalgic"],emoji:"💞"},
+  {title:"盛夏光年",artist:"五月天",moods:["angry","happy"],emoji:"🌞"},
+  {title:"後青春期的詩",artist:"五月天",moods:["nostalgic","calm"],emoji:"📚"},
+  {title:"我心中尚未崩壞的地方",artist:"五月天",moods:["anxious","happy"],emoji:"🧡"},
+  {title:"人生海海",artist:"五月天",moods:["calm","nostalgic"],emoji:"🌊"},
+  {title:"星空",artist:"五月天",moods:["sad","relaxed"],emoji:"🌠"},
+  {title:"如煙",artist:"五月天",moods:["nostalgic","sad"],emoji:"🚬"},
+  {title:"一千個傷心的理由",artist:"張學友",moods:["sad"],emoji:"💔"},
+  {title:"她來聽我的演唱會",artist:"張學友",moods:["nostalgic","sad"],emoji:"🎤"},
+  {title:"如果這都不算愛",artist:"張學友",moods:["sad","angry"],emoji:"🥀"},
+  {title:"吻別",artist:"張學友",moods:["sad","nostalgic"],emoji:"💋"},
+  {title:"情書",artist:"張學友",moods:["nostalgic","calm"],emoji:"✉️"},
+  {title:"月半小夜曲",artist:"李克勤",moods:["sad","relaxed"],emoji:"🌙"},
+  {title:"紅日",artist:"李克勤",moods:["happy","angry"],emoji:"🌞"},
+  {title:"海闊天空",artist:"Beyond",moods:["happy","angry"],emoji:"🌊"},
+  {title:"光輝歲月",artist:"Beyond",moods:["happy","nostalgic"],emoji:"🌟"},
+  {title:"真的愛你",artist:"Beyond",moods:["happy","calm"],emoji:"❤️"},
+  {title:"喜歡你",artist:"Beyond",moods:["happy","sad"],emoji:"🌹"},
+  {title:"平凡之路",artist:"朴樹",moods:["calm","nostalgic"],emoji:"🚶"},
+  {title:"那些花兒",artist:"朴樹",moods:["nostalgic","sad"],emoji:"🌺"},
+  {title:"New Boy",artist:"朴樹",moods:["happy"],emoji:"🛹"},
+  {title:"生如夏花",artist:"朴樹",moods:["happy","calm"],emoji:"🌼"},
+  {title:"成都",artist:"趙雷",moods:["nostalgic","relaxed"],emoji:"🚲"},
+  {title:"南方姑娘",artist:"趙雷",moods:["nostalgic","sad"],emoji:"🌾"},
+  {title:"畫",artist:"鄧紫棋",moods:["calm","relaxed"],emoji:"🎨"},
+  {title:"慢慢",artist:"張學友",moods:["sad","relaxed"],emoji:"🕰️"},
+  {title:"Beautiful",artist:"Crush",moods:["relaxed","happy"],emoji:"🌷"},
+  {title:"Everytime",artist:"Chen & Punch",moods:["happy","relaxed"],emoji:"🌸"},
+  {title:"Love Scenario",artist:"iKON",moods:["happy","nostalgic"],emoji:"🎬"},
+  {title:"Blueming",artist:"IU",moods:["happy"],emoji:"💐"},
+  {title:"Through the Night",artist:"IU",moods:["calm","sad"],emoji:"🌙"},
+  {title:"Celebrity",artist:"IU",moods:["happy","calm"],emoji:"⭐"},
+  {title:"Eight",artist:"IU",moods:["nostalgic","sad"],emoji:"8️⃣"},
+  {title:"Dynamite",artist:"BTS",moods:["happy"],emoji:"🪩"},
+  {title:"Spring Day",artist:"BTS",moods:["sad","nostalgic"],emoji:"🌸"},
+  {title:"Life Goes On",artist:"BTS",moods:["calm","sad"],emoji:"🌿"},
+  {title:"Butter",artist:"BTS",moods:["happy"],emoji:"🧈"},
+  {title:"Love Dive",artist:"IVE",moods:["happy"],emoji:"💎"},
+  {title:"After LIKE",artist:"IVE",moods:["happy"],emoji:"💗"},
+  {title:"Ditto",artist:"NewJeans",moods:["nostalgic","relaxed"],emoji:"📼"},
+  {title:"Hype Boy",artist:"NewJeans",moods:["happy"],emoji:"🦋"},
+  {title:"OMG",artist:"NewJeans",moods:["happy"],emoji:"💫"},
+  {title:"Feel My Rhythm",artist:"Red Velvet",moods:["happy","relaxed"],emoji:"🎻"},
+  {title:"Psycho",artist:"Red Velvet",moods:["sad","anxious"],emoji:"🖤"},
+  {title:"Celebrity",artist:"IU",moods:["happy","calm"],emoji:"⭐"},
+  {title:"Eight",artist:"IU",moods:["nostalgic","sad"],emoji:"8️⃣"},
+  {title:"Love Poem",artist:"IU",moods:["sad","calm"],emoji:"📜"},
+  {title:"My Sea",artist:"IU",moods:["calm","sad"],emoji:"🌊"},
+  {title:"Tomboy",artist:"(G)I-DLE",moods:["angry","happy"],emoji:"🔥"},
+  {title:"Queencard",artist:"(G)I-DLE",moods:["happy"],emoji:"👑"},
+  {title:"Shut Down",artist:"BLACKPINK",moods:["angry","happy"],emoji:"🖤"},
+  {title:"As If It's Your Last",artist:"BLACKPINK",moods:["happy"],emoji:"💗"},
+  {title:"Stay",artist:"BLACKPINK",moods:["sad","calm"],emoji:"🌙"},
+  {title:"Solo",artist:"JENNIE",moods:["happy","calm"],emoji:"🌹"},
+  {title:"Gone",artist:"ROSÉ",moods:["sad"],emoji:"🥀"},
+  {title:"On The Ground",artist:"ROSÉ",moods:["happy","calm"],emoji:"🌱"},
+  {title:"Flower",artist:"JISOO",moods:["happy"],emoji:"🌺"}
+];
+
+const MOODS = {
+  happy:{label:"開心",emoji:"🌈",message:"把這份好心情收藏起來吧！讓喜歡的旋律陪你延續今天的快樂。",words:["開心","高興","快樂","幸福","興奮","期待","棒","成功","完成","喜歡","滿足","順利","好棒","happy","joy","excited","great","good","love","wonderful","amazing"]},
+  sad:{label:"難過",emoji:"🌧️",message:"沒關係，不需要急著變好。先讓自己休息一下，音樂會陪你慢慢整理心情。",words:["難過","傷心","失落","孤單","寂寞","哭","眼淚","分手","想念","失望","低落","心痛","sad","lonely","miss","cry","heartbroken","upset","down"]},
+  anxious:{label:"焦慮",emoji:"🫧",message:"先深呼吸，你不必一次解決所有事情。試著放慢步調，給自己一點空間。",words:["焦慮","緊張","壓力","擔心","害怕","煩惱","不安","喘不過氣","忙","來不及","考試","報告","面試","anxious","anxiety","stress","worried","nervous","afraid","overwhelmed"]},
+  angry:{label:"生氣",emoji:"🔥",message:"你的感受值得被理解。先把情緒好好釋放，再決定接下來要怎麼做。",words:["生氣","憤怒","火大","討厭","煩死","不爽","受不了","氣死","憤恨","angry","mad","furious","annoyed","hate","frustrated"]},
+  relaxed:{label:"放鬆",emoji:"🍃",message:"享受這段平靜的時光吧。讓音樂陪你慢下來，好好感受當下。",words:["放鬆","平靜","舒服","悠閒","自在","療癒","休息","平常心","安靜","relaxed","peaceful","calm","chill","comfortable","rest"]},
+  nostalgic:{label:"懷念",emoji:"🌙",message:"回憶有時溫柔、有時帶點酸楚。挑一首歌，陪自己好好想念。",words:["懷念","回憶","以前","從前","想起","過去","以前的","青春","nostalgic","memories","remember","miss those days"]}
+};
+const STORAGE_KEY = "moodtune_diary_v1";
+const FAVORITES_KEY = "moodtune_favorites_v1";
+const input = document.getElementById("feelingInput");
+const analyzeBtn = document.getElementById("analyzeBtn");
+let toastTimer;
+
+input.addEventListener("input",()=>document.getElementById("charCount").textContent=`${input.value.length} / 500`);
+document.querySelectorAll(".prompt-chip").forEach(btn=>btn.addEventListener("click",()=>{input.value=btn.dataset.prompt;input.dispatchEvent(new Event("input"));input.focus();}));
+analyzeBtn.addEventListener("click",analyzeMood);
+document.getElementById("clearDiaryBtn").addEventListener("click",clearDiary);
+document.getElementById("exportDiaryBtn").addEventListener("click",exportDiary);
+
+function analyzeText(text){
+  const normalized=text.toLowerCase();
+  const scores={};
+  for(const [key,mood] of Object.entries(MOODS)){
+    scores[key]=mood.words.reduce((sum,word)=>sum+(normalized.includes(word.toLowerCase())?1:0),0);
+  }
+  const highest=Math.max(...Object.values(scores));
+  if(highest===0)return {key:"relaxed",scores,matched:[],fallback:true};
+  const winner=Object.keys(scores).filter(key=>scores[key]===highest);
+  // 同分時採用較符合文字出現順序的第一個情緒
+  const key=winner.sort((a,b)=>firstMatchIndex(normalized,MOODS[a].words)-firstMatchIndex(normalized,MOODS[b].words))[0];
+  const matched=MOODS[key].words.filter(word=>normalized.includes(word.toLowerCase()));
+  return {key,scores,matched,fallback:false};
+}
+function firstMatchIndex(text,words){const indexes=words.map(w=>text.indexOf(w.toLowerCase())).filter(i=>i>=0);return indexes.length?Math.min(...indexes):99999;}
+
+function analyzeMood(){
+  const text=input.value.trim();
+  if(!text){showToast("先寫下一點今天的心情吧 ♡");input.focus();return;}
+  const result=analyzeText(text);
+  const mood=MOODS[result.key];
+  document.getElementById("moodEmoji").textContent=mood.emoji;
+  document.getElementById("moodTitle").textContent=`今天的心情：${mood.label}`;
+  document.getElementById("moodMessage").textContent=mood.message;
+  document.getElementById("keywordNote").textContent=result.fallback
+    ?"目前沒有找到明確的情緒關鍵字，先為你挑選溫柔、放鬆的歌曲。"
+    :`辨識到的關鍵字：${result.matched.join("、")}`;
+  const matches=SONGS.filter(song=>song.moods.includes(result.key));
+  const shuffled=[...matches].sort(()=>Math.random()-.5).slice(0,6);
+  renderSongs(shuffled.length?shuffled:SONGS.slice(0,6),mood.label);
+  document.getElementById("resultArea").classList.remove("hidden");
+  document.getElementById("songCount").textContent=`為你推薦 ${Math.min(6,shuffled.length||6)} 首`;
+  saveEntry(text,result.key);
+  document.getElementById("resultArea").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function getFavorites(){
+  try{return JSON.parse(localStorage.getItem(FAVORITES_KEY)||"[]");}
+  catch{return [];}
+}
+function saveFavorites(favorites){
+  localStorage.setItem(FAVORITES_KEY,JSON.stringify(favorites));
+  renderFavorites();
+}
+function toggleFavorite(song){
+  const favorites=getFavorites();
+  const exists=favorites.some(item=>item.title===song.title && item.artist===song.artist);
+  const updated=exists
+    ?favorites.filter(item=>!(item.title===song.title && item.artist===song.artist))
+    :[...favorites,song];
+  saveFavorites(updated);
+  renderSongs(window.currentRecommendedSongs||[],window.currentMoodLabel||"");
+  showToast(exists?"已從收藏移除":"已加入我的收藏 ♡");
+}
+function createSongCard(song,label){
+  const card=document.createElement("div");card.className="song-card";
+  const art=document.createElement("div");art.className="album-art";art.textContent=song.emoji;
+  const info=document.createElement("div");info.className="song-info";
+  const title=document.createElement("strong");title.textContent=song.title;
+  const artist=document.createElement("span");artist.textContent=song.artist;
+  info.append(title,artist);
+  const actions=document.createElement("div");actions.className="song-actions";
+  const favorite=document.createElement("button");favorite.className="song-action";
+  const isFavorite=getFavorites().some(item=>item.title===song.title && item.artist===song.artist);
+  favorite.classList.toggle("is-favorite",isFavorite);
+  favorite.textContent=isFavorite?"♥ 已收藏":"♡ 收藏";
+  favorite.setAttribute("aria-label",isFavorite?"取消收藏":"收藏歌曲");
+  favorite.addEventListener("click",()=>toggleFavorite(song));
+  const listen=document.createElement("a");listen.className="song-action";
+  listen.textContent="搜尋歌曲 ↗";listen.target="_blank";listen.rel="noopener noreferrer";
+  listen.href="https://www.youtube.com/results?search_query="+encodeURIComponent(song.title+" "+song.artist);
+  actions.append(favorite,listen);
+  const tag=document.createElement("span");tag.className="song-mood";tag.textContent=label||"收藏";
+  card.append(art,info,tag,actions);
+  return card;
+}
+function renderSongs(songs,label){
+  window.currentRecommendedSongs=songs;
+  window.currentMoodLabel=label;
+  const container=document.getElementById("songList");
+  container.innerHTML="";
+  songs.forEach(song=>container.append(createSongCard(song,label)));
+}
+function renderFavorites(){
+  const favorites=getFavorites();
+  document.getElementById("favoriteCount").textContent=favorites.length;
+  const container=document.getElementById("favoriteList");
+  container.innerHTML="";
+  if(!favorites.length){
+    container.innerHTML='<div class="empty-state"><span>💗</span><p>還沒有收藏歌曲，分析心情後點選歌曲旁的愛心即可收藏。</p></div>';
+    return;
+  }
+  favorites.forEach(song=>container.append(createSongCard(song,"我的收藏")));
+}
+function getDiary(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");}catch{return [];}}
+function saveEntry(text,moodKey){
+  const diary=getDiary();
+  diary.unshift({id:Date.now(),text,mood:moodKey,date:new Date().toISOString()});
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(diary.slice(0,100)));
+  renderDiary();
+  renderWeeklyReport();
+}
+function renderDiary(){
+  const diary=getDiary();
+  document.getElementById("totalRecords").textContent=diary.length;
+  const counts={};diary.forEach(entry=>counts[entry.mood]=(counts[entry.mood]||0)+1);
+  const top=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+  document.getElementById("topMood").textContent=top?MOODS[top].label:"—";
+  document.getElementById("lastMood").textContent=diary[0]?MOODS[diary[0].mood].label:"—";
+  document.getElementById("lastDate").textContent=diary[0]?formatDate(diary[0].date):"還沒有紀錄";
+  const list=document.getElementById("diaryList");list.innerHTML="";
+  if(!diary.length){list.innerHTML='<div class="empty-state"><span>🌱</span><p>還沒有心情紀錄，寫下第一篇日記吧！</p></div>';return;}
+  diary.slice(0,8).forEach(entry=>{
+    const row=document.createElement("div");row.className="diary-entry";
+    const emoji=document.createElement("div");emoji.className="entry-emoji";emoji.textContent=MOODS[entry.mood].emoji;
+    const main=document.createElement("div");main.className="entry-main";
+    const title=document.createElement("strong");title.textContent=`${MOODS[entry.mood].label}的一天`;
+    const content=document.createElement("p");content.textContent=entry.text;
+    main.append(title,content);
+    const date=document.createElement("div");date.className="entry-date";date.textContent=formatDate(entry.date);
+    row.append(emoji,main,date);list.append(row);
+  });
+}
+
+function getLocalDateKey(date){
+  const y=date.getFullYear();
+  const m=String(date.getMonth()+1).padStart(2,"0");
+  const d=String(date.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
+}
+function renderWeeklyReport(){
+  const diary=getDiary();
+  const today=new Date();
+  const days=[];
+  for(let offset=6;offset>=0;offset--){
+    const date=new Date(today);
+    date.setHours(0,0,0,0);
+    date.setDate(date.getDate()-offset);
+    days.push({date,key:getLocalDateKey(date),count:0});
+  }
+  const dayMap=new Map(days.map(day=>[day.key,day]));
+  const recent=diary.filter(entry=>{
+    const date=new Date(entry.date);
+    return !Number.isNaN(date.getTime()) && dayMap.has(getLocalDateKey(date));
+  });
+  recent.forEach(entry=>{
+    const day=dayMap.get(getLocalDateKey(new Date(entry.date)));
+    if(day) day.count++;
+  });
+
+  const counts={};
+  recent.forEach(entry=>counts[entry.mood]=(counts[entry.mood]||0)+1);
+  const topMood=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+  const activeDays=days.filter(day=>day.count>0).length;
+  document.getElementById("weekTotal").textContent=recent.length;
+  document.getElementById("weekTopMood").textContent=topMood&&MOODS[topMood]?MOODS[topMood].label:"—";
+  document.getElementById("weekDays").textContent=`${activeDays} / 7`;
+
+  const bars=document.getElementById("weeklyBars");
+  bars.innerHTML="";
+  const maxCount=Math.max(1,...days.map(day=>day.count));
+  days.forEach(day=>{
+    const col=document.createElement("div");col.className="week-day";
+    const track=document.createElement("div");track.className="week-bar-track";
+    const bar=document.createElement("div");bar.className="week-bar";
+    bar.style.height=day.count?`${Math.max(8,(day.count/maxCount)*100)}%`:"0";
+    bar.title=`${day.key}：${day.count} 筆`;
+    track.append(bar);
+    const label=document.createElement("strong");
+    label.textContent=["日","一","二","三","四","五","六"][day.date.getDay()];
+    const number=document.createElement("small");number.textContent=day.count;
+    col.append(track,label,number);bars.append(col);
+  });
+
+  const breakdown=document.getElementById("weeklyBreakdown");
+  breakdown.innerHTML="";
+  const moodOrder=Object.keys(MOODS).filter(key=>counts[key]).sort((a,b)=>counts[b]-counts[a]);
+  if(!recent.length){
+    breakdown.innerHTML='<div class="report-empty"><span>🌱</span>最近七天還沒有紀錄</div>';
+    document.getElementById("weeklyInsight").textContent="開始寫下心情後，這裡就會呈現你的每週回顧。你不需要每天都有好心情，只要願意理解自己就很好 ♡";
+    return;
+  }
+  moodOrder.forEach(key=>{
+    const row=document.createElement("div");row.className="mood-break-row";
+    const label=document.createElement("span");label.textContent=`${MOODS[key].emoji} ${MOODS[key].label}`;
+    const track=document.createElement("div");track.className="mood-break-track";
+    const fill=document.createElement("div");fill.className="mood-break-fill";
+    fill.style.width=`${(counts[key]/recent.length)*100}%`;
+    track.append(fill);
+    const value=document.createElement("strong");value.textContent=`${Math.round(counts[key]/recent.length*100)}%`;
+    row.append(label,track,value);breakdown.append(row);
+  });
+  const topLabel=MOODS[topMood].label;
+  document.getElementById("weeklyInsight").textContent=
+    `這七天你留下了 ${recent.length} 筆紀錄，最常出現的心情是「${topLabel}」。${activeDays<7?"即使不是每天記錄，也沒關係；每一次停下來感受自己，都很珍貴。":"你這週都有為自己的感受留下空間，記得也給自己一些休息時間。"} ♡`;
+}
+
+function formatDate(value){return new Date(value).toLocaleString("zh-TW",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});}
+function clearDiary(){
+  if(!getDiary().length){showToast("目前沒有需要清除的紀錄");return;}
+  if(confirm("確定要清除所有 Mood Diary 紀錄嗎？此動作無法復原。")){
+    localStorage.removeItem(STORAGE_KEY);renderDiary();renderWeeklyReport();showToast("心情紀錄已清除");
+  }
+}
+function exportDiary(){
+  const diary=getDiary();
+  if(!diary.length){showToast("目前沒有日記可以匯出");return;}
+  const rows=[["日期","心情","內容"],...diary.map(entry=>[
+    formatDate(entry.date),
+    MOODS[entry.mood]?.label||entry.mood,
+    entry.text
+  ])];
+  const csv="\uFEFF"+rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;link.download="MoodTune_Mood_Diary.csv";
+  document.body.appendChild(link);link.click();link.remove();
+  URL.revokeObjectURL(url);
+  showToast("日記 CSV 已匯出");
+}
+function showToast(message){
+  const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2300);
+}
+renderDiary();
+renderWeeklyReport();
+renderFavorites();
+
+</script>
+</body>
+</html>
